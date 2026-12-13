@@ -103,4 +103,4 @@ The supplied HTML uses the browser Web Crypto API (`crypto.subtle.digest()`). If
 ## Output Screenshot
 Upload a screenshot into this folder as `output.png` to display it below.
 
-![Program 7 output](output.png)
+![Program 7 output](output.jpeg)
