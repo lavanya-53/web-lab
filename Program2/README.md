@@ -11,4 +11,4 @@ To create a webpage that displays a class timetable.
 Open `index.html` in a web browser.
 
 ## Output
-![Class timetable output](output.JPEG)
+![Class timetable output](output.jpeg)
