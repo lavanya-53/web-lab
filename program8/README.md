@@ -19,10 +19,11 @@ To display issue details in a table, load issue data asynchronously when the com
 - `App.css` — application styles
 
 ## Setup and Run
+![Issue Tracker output](output.png)
 1. Install Node.js.
 2. In a terminal, run:
 
    ```bash
    npx create-react-app issue-tracker
    cd issue-tracker
-   ![Issue Tracker output](output.png)
+   
