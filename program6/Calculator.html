@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator - 1BI24CS109</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #eef2f6;
+      color: #0f172a;
+    }
+
+    .student-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 18px;
+      padding: 12px 24px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      border-left: 5px solid #2563eb;
+    }
+
+    .student-header p {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .calculator {
+      background-color: #111827;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
+      width: 320px;
+    }
+
+    .display-screen {
+      width: 100%;
+      background-color: #18202c;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 88px;
+    }
+
+    #history {
+      color: #9ca3af;
+      font-size: 15px;
+      text-align: right;
+      min-height: 20px;
+      word-wrap: break-word;
+    }
+
+    #display {
+      width: 100%;
+      background: transparent;
+      color: #ffffff;
+      border: none;
+      font-size: 32px;
+      font-weight: 600;
+      text-align: right;
+      outline: none;
+      margin-top: 4px;
+    }
+
+    #display::placeholder {
+      color: #6b7280;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      height: 54px;
+      font-size: 19px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #2b3442;
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      background-color: #3a4658;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .operator {
+      background-color: #2563eb;
+    }
+
+    .operator:hover {
+      background-color: #1d4ed8;
+    }
+
+    .clear {
+      background-color: #dc2626;
+      grid-column: span 2;
+    }
+
+    .clear:hover {
+      background-color: #b91c1c;
+    }
+
+    .delete {
+      background-color: #d97706;
+    }
+
+    .delete:hover {
+      background-color: #b45309;
+    }
+
+    .equals {
+      background-color: #16a34a;
+      grid-column: span 2;
+    }
+
+    .equals:hover {
+      background-color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="student-header">
+    <p>USN: 1BI24CS109</p>
+    <p>Name: Lavanya Y</p>
+  </div>
+
+  <div class="calculator">
+    <div class="display-screen">
+      <div id="history"></div>
+      <input type="text" id="display" readonly placeholder="0" />
+    </div>
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">AC</button>
+      <button class="delete" onclick="deleteLast()">DEL</button>
+      <button class="operator" onclick="appendValue('/')">/</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button class="operator" onclick="appendValue('*')">*</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button class="operator" onclick="appendValue('-')">-</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button class="operator" onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="equals" onclick="calculateResult()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const historyDisplay = document.getElementById('history');
+    let isCalculated = false;
+
+    function appendValue(value) {
+      if (display.value === 'Error') {
+        display.value = '';
+        historyDisplay.textContent = '';
+      }
+
+      if (isCalculated && !['+', '-', '*', '/'].includes(value)) {
+        display.value = '';
+        historyDisplay.textContent = '';
+      }
+
+      isCalculated = false;
+      display.value += value;
+    }
+
+    function clearDisplay() {
+      display.value = '';
+      historyDisplay.textContent = '';
+      isCalculated = false;
+    }
+
+    function deleteLast() {
+      if (display.value === 'Error' || isCalculated) {
+        clearDisplay();
+      } else {
+        display.value = display.value.slice(0, -1);
+      }
+    }
+
+    function calculateResult() {
+      try {
+        const expression = display.value.trim();
+        if (expression === '') return;
+
+        const result = Function('"use strict";return (' + expression + ')')();
+
+        if (Number.isFinite(result)) {
+          historyDisplay.textContent = expression + ' =';
+          display.value = result;
+          isCalculated = true;
+        } else {
+          display.value = 'Error';
+        }
+      } catch (error) {
+        display.value = 'Error';
+      }
+    }
+  </script>
+
+</body>
+</html>
