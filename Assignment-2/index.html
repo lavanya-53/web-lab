@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="College admission application portal">
+  <title>College Admission | Application</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">College Admissions</a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav><a class="active" href="index.html">Application</a></nav>
+  </header>
+  <main class="page narrow">
+    <div class="page-heading">
+      <p class="eyebrow">UNDERGRADUATE ADMISSIONS</p>
+      <h1>College application</h1>
+      <p>Complete the form to apply for admission. Applicants must be at least 18 years old.</p>
+    </div>
+    <form class="panel form" action="submit.php" method="post" id="application-form">
+      <div class="form-section-title"><span>01</span><h2>Applicant details</h2></div>
+      <label for="name">Full name <span>*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Enter your full name">
+      <div class="form-grid">
+        <div>
+          <label for="email">Email address <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com">
+          <small>Enter a valid email address.</small>
+        </div>
+        <div>
+          <label for="phone">Phone number <span>*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="25" pattern="[0-9+().\s-]{7,25}" placeholder="For example, +91 98765 43210">
+        </div>
+      </div>
+      <label for="dob">Date of birth <span>*</span></label>
+      <input id="dob" name="dob" type="date" required aria-describedby="age-note">
+      <small id="age-note">Applicants must be 18 or older on the day they apply.</small>
+
+      <div class="form-section-title"><span>02</span><h2>Admission choices</h2></div>
+      <div class="form-grid">
+        <div>
+          <label for="program">Program applying for <span>*</span></label>
+          <select id="program" name="program" required>
+            <option value="">Choose a program</option>
+            <option value="be-cse">B.E. Computer Science</option>
+            <option value="be-ise">B.E. Information Science</option>
+            <option value="be-ece">B.E. Electronics and Communication</option>
+            <option value="bca">Bachelor of Computer Applications (BCA)</option>
+            <option value="bba">Bachelor of Business Administration (BBA)</option>
+            <option value="bcom">Bachelor of Commerce (B.Com)</option>
+            <option value="other">Other program</option>
+          </select>
+        </div>
+        <div>
+          <label for="year">Admission year <span>*</span></label>
+          <select id="year" name="year" required>
+            <option value="">Choose an academic year</option>
+            <option value="2026-27">2026–27</option>
+            <option value="2027-28">2027–28</option>
+            <option value="2028-29">2028–29</option>
+          </select>
+        </div>
+      </div>
+      <label for="qualification">Most recent qualification <span>*</span></label>
+      <select id="qualification" name="qualification" required>
+        <option value="">Choose your qualification</option>
+        <option value="puc-12">PUC / Class 12</option>
+        <option value="diploma">Diploma</option>
+        <option value="equivalent">Equivalent qualification</option>
+        <option value="other">Other</option>
+      </select>
+      <div class="form-grid">
+        <div>
+          <label for="institution">School / college name <span>*</span></label>
+          <input id="institution" name="institution" type="text" required maxlength="150" placeholder="Name of your last institution">
+        </div>
+        <div>
+          <label for="percentage">Final percentage (if available)</label>
+          <input id="percentage" name="percentage" type="number" min="0" max="100" step="0.01" placeholder="For example, 85.5">
+        </div>
+      </div>
+      <label for="message">Why do you want to join this program? <span>*</span></label>
+      <textarea id="message" name="message" rows="5" maxlength="1500" required placeholder="Briefly describe your interests and goals."></textarea>
+      <small>Maximum 1,500 characters.</small>
+      <label class="check"><input type="checkbox" name="agree" value="yes" required> I confirm that the information provided is accurate and that I am at least 18 years old. <span>*</span></label>
+      <button class="button" type="submit">Submit admission application <span>→</span></button>
+      <p class="form-note">* Required fields. This classroom demo validates your entry and displays a confirmation; it does not save or email applications.</p>
+    </form>
+  </main>
+  <footer>College Admissions · Application form</footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="assets/script.js"></script>
+</body>
+</html>
